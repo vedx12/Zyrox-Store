@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zyrox Store</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(180deg, #0b0b0f 0%, #111117 100%);
+      color: white;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button {
+      font-family: inherit;
+    }
+
+    .container {
+      width: min(1200px, calc(100% - 32px));
+      margin: auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(16, 16, 23, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 16px 0;
+    }
+
+    .logo {
+      font-size: 32px;
+      font-weight: bold;
+      color: #8a2be2;
+      letter-spacing: 1px;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: #d8d8e5;
+      font-size: 15px;
+      transition: 0.2s;
+    }
+
+    nav a:hover {
+      color: #ffffff;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .cart-btn {
+      position: relative;
+      background: #1b1b24;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: white;
+      padding: 10px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 20px;
+      transition: 0.2s;
+    }
+
+    .cart-btn:hover {
+      background: #252533;
+    }
+
+    .cart-count {
+      position: absolute;
+      top: -8px;
+      left: -8px;
+      min-width: 22px;
+      height: 22px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: #8a2be2;
+      color: white;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+    }
+
+    .hero {
+      padding: 80px 0 40px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(138, 43, 226, 0.15);
+      color: #c89cff;
+      border: 1px solid rgba(138, 43, 226, 0.35);
+      padding: 8px 14px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+      font-size: 14px;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: 54px;
+      line-height: 1.25;
+    }
+
+    .hero p {
+      color: #c9c9d4;
+      font-size: 18px;
+      margin: 18px 0 30px;
+      line-height: 1.9;
+      max-width: 700px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 14px 22px;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: bold;
+      transition: 0.2s;
+    }
+
+    .btn-primary {
+      background: #8a2be2;
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #9d48ef;
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: #1b1b24;
+      color: white;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .btn-secondary:hover {
+      background: #252533;
+    }
+
+    .hero-card {
+      background: linear-gradient(180deg, #17171f 0%, #14141b 100%);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 28px;
+      padding: 24px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    .hero-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      color: #d8d8e6;
+    }
+
+    .mini-product {
+      background: #1d1d28;
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+
+    .mini-product strong {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 17px;
+    }
+
+    .mini-product span {
+      color: #c3c3d0;
+      font-size: 14px;
+    }
+
+    .section {
+      padding: 30px 0 70px;
+    }
+
+    .section-title {
+      font-size: 32px;
+      text-align: center;
+      margin: 0 0 12px;
+    }
+
+    .section-desc {
+      text-align: center;
+      color: #bdbdca;
+      margin: 0 0 30px;
+      line-height: 1.8;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .feature-card {
+      background: linear-gradient(180deg, #17171f 0%, #14141b 100%);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 22px;
+      padding: 24px;
+      transition: 0.25s;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(138, 43, 226, 0.4);
+    }
+
+    .feature-icon {
+      font-size: 32px;
+      margin-bottom: 12px;
+    }
+
+    .feature-card h3 {
+      margin: 0 0 10px;
+      font-size: 22px;
+    }
+
+    .feature-card p {
+      margin: 0;
+      color: #c5c5d2;
+      line-height: 1.8;
+    }
+
+    .categories {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 18px;
+    }
+
+    .category-card {
+      background: #17171f;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 20px;
+      padding: 24px 18px;
+      text-align: center;
+      transition: 0.25s;
+    }
+
+    .category-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(138, 43, 226, 0.4);
+      background: #1b1b24;
+    }
+
+    .category-icon {
+      font-size: 34px;
+      margin-bottom: 10px;
+    }
+
+    .category-card h3 {
+      margin: 0;
+      font-size: 20px;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: linear-gradient(180deg, #17171f 0%, #14141b 100%);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 22px;
+      padding: 22px;
+      transition: 0.25s;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(138, 43, 226, 0.4);
+    }
+
+    .card-icon {
+      font-size: 34px;
+      margin-bottom: 12px;
+    }
+
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 24px;
+    }
+
+    .card p {
+      margin: 0 0 14px;
+      color: #c5c5d2;
+      line-height: 1.7;
+      min-height: 74px;
+    }
+
+    .product-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .tag {
+      background: rgba(138, 43, 226, 0.14);
+      color: #d8b9ff;
+      border: 1px solid rgba(138, 43, 226, 0.28);
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+    }
+
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .price {
+      font-size: 21px;
+      font-weight: bold;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .buy-btn,
+    .details-btn {
+      border: none;
+      border-radius: 12px;
+      padding: 11px 16px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.2s;
+    }
+
+    .buy-btn {
+      background: #8a2be2;
+      color: white;
+    }
+
+    .buy-btn:hover {
+      background: #9d48ef;
+    }
+
+    .details-btn {
+      background: #23232d;
+      color: white;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .details-btn:hover {
+      background: #30303d;
+    }
+
+    .about-box,
+    .contact-box {
+      background: linear-gradient(180deg, #17171f 0%, #14141b 100%);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 24px;
+      padding: 28px;
+      line-height: 1.9;
+      color: #d2d2dd;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+      margin-top: 20px;
+    }
+
+    .contact-item {
+      background: #1b1b24;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 18px;
+      padding: 18px;
+    }
+
+    .contact-item strong {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 18px;
+      color: white;
+    }
+
+    footer {
+      margin-top: 30px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      background: #0c0c11;
+    }
+
+    .footer-inner {
+      padding: 24px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      color: #a9a9b6;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a:hover {
+      color: white;
+    }
+
+    .cart-box {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 380px;
+      max-width: 100%;
+      height: 100%;
+      background: #111118;
+      border-left: 1px solid rgba(255, 255, 255, 0.08);
+      transform: translateX(-100%);
+      transition: 0.3s ease;
+      z-index: 2000;
+      display: flex;
+      flex-direction: column;
+      box-shadow: -10px 0 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .cart-box.open {
+      transform: translateX(0);
+    }
+
+    .cart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .cart-header h2 {
+      margin: 0;
+      font-size: 24px;
+    }
+
+    .close-btn {
+      background: #23232d;
+      border: none;
+      color: white;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 18px;
+    }
+
+    .close-btn:hover {
+      background: #30303d;
+    }
+
+    .cart-items {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px;
+    }
+
+    .cart-empty {
+      text-align: center;
+      color: #a8a8b8;
+      padding: 40px 10px;
+      line-height: 1.8;
+    }
+
+    .cart-item {
+      background: #181821;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .cart-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      gap: 10px;
+    }
+
+    .cart-item-name {
+      font-size: 16px;
+      font-weight: bold;
+      margin-bottom: 6px;
+    }
+
+    .cart-item-price {
+      color: #d5d5df;
+      font-size: 14px;
+    }
+
+    .remove-btn {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #ff7f7f;
+      border-radius: 10px;
+      padding: 8px 10px;
+      cursor: pointer;
+      font-size: 13px;
+      transition: 0.2s;
+      white-space: nowrap;
+    }
+
+    .remove-btn:hover {
+      background: rgba(255, 0, 0, 0.08);
+      border-color: rgba(255, 127, 127, 0.3);
+    }
+
+    .clear-btn {
+      width: 100%;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #ffb3b3;
+      padding: 12px;
+      border-radius: 12px;
+      font-size: 14px;
+      cursor: pointer;
+      margin-bottom: 10px;
+      transition: 0.2s;
+    }
+
+    .clear-btn:hover {
+      background: rgba(255, 0, 0, 0.08);
+    }
+
+    .cart-footer {
+      padding: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      background: #0f0f15;
+    }
+
+    .total {
+      font-size: 20px;
+      font-weight: bold;
+      margin-bottom: 14px;
+    }
+
+    .checkout-btn {
+      width: 100%;
+      background: #8a2be2;
+      border: none;
+      color: white;
+      padding: 14px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .checkout-btn:hover {
+      background: #9d48ef;
+    }
+
+    .overlay,
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      visibility: hidden;
+      transition: 0.3s;
+    }
+
+    .overlay {
+      z-index: 1500;
+    }
+
+    .overlay.show,
+    .modal-overlay.show {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .product-modal {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      width: min(720px, calc(100% - 24px));
+      transform: translate(-50%, -50%) scale(0.95);
+      background: #121219;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 24px;
+      z-index: 3000;
+      opacity: 0;
+      visibility: hidden;
+      transition: 0.25s;
+      overflow: hidden;
+    }
+
+    .product-modal.show {
+      opacity: 1;
+      visibility: visible;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .modal-content {
+      padding: 26px;
+    }
+
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .modal-product-icon {
+      font-size: 48px;
+      margin-bottom: 12px;
+    }
+
+    .modal-content h3 {
+      margin: 0 0 10px;
+      font-size: 30px;
+    }
+
+    .modal-content p {
+      color: #d2d2dc;
+      line-height: 1.9;
+      margin: 0 0 18px;
+    }
+
+    .modal-list {
+      margin: 0 0 20px;
+      padding-right: 18px;
+      color: #d2d2dc;
+      line-height: 2;
+    }
+
+    .modal-price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .modal-price {
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    @media (max-width: 950px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+
+      nav {
+        display: none;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        padding-top: 50px;
+      }
+
+      .hero h1 {
+        font-size: 38px;
+      }
+
+      .hero p {
+        font-size: 16px;
+      }
+
+      .header-inner {
+        padding: 14px 0;
+      }
+
+      .logo {
+        font-size: 28px;
+      }
+
+      .cart-box {
+        width: 100%;
+      }
+
+      .section-title {
+        font-size: 28px;
+      }
+
+      .modal-content h3 {
+        font-size: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="overlay" id="overlay" onclick="toggleCart()"></div>
+  <div class="modal-overlay" id="modalOverlay" onclick="closeProductModal()"></div>
+
+  <header>
+    <div class="container header-inner">
+      <div class="logo">Zyrox</div>
+
+      <nav>
+        <a href="#home">الرئيسية</a>
+        <a href="#features">المميزات</a>
+        <a href="#categories">التصنيفات</a>
+        <a href="#products">المنتجات</a>
+        <a href="#about">من نحن</a>
+        <a href="#contact">تواصل معنا</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="cart-btn" onclick="toggleCart()">
+          🛒
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-badge">متجر ألعاب PDF ممتعة للجميع</div>
+        <h1>متجر Zyrox لألعاب وتحديات PDF بشكل عصري وممتع 🎮🔥</h1>
+        <p>
+          حمّل ألعاب PDF جاهزة، واستمتع بجلسات مليانة ضحك، حماس، وتفاعل.
+          منتجاتنا مناسبة للأصدقاء، العائلة، والجلسات المتنوعة، وبأسلوب سهل وسريع.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="#products"><button class="btn btn-primary">تصفح المنتجات</button></a>
+          <button class="btn btn-secondary" onclick="toggleCart()">فتح السلة</button>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="hero-card-top">
+          <strong>الأكثر طلبًا</strong>
+          <span>Digital PDF</span>
+        </div>
+
+        <div class="mini-product">
+          <strong>اختار أو نفذ 🔥</strong>
+          <span>أسئلة وتحديات ممتعة للأصدقاء والجلسات</span>
+        </div>
+
+        <div class="mini-product">
+          <strong>مين فينا؟ 😂</strong>
+          <span>لعبة جماعية تكشف الشخصيات بطريقة مضحكة</span>
+        </div>
+
+        <div class="mini-product">
+          <strong>لو خيروك ⚡</strong>
+          <span>اختيارات سريعة ومحتوى مناسب لمختلف الفئات</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="features">
+    <div class="container">
+      <h2 class="section-title">ليش تختار Zyrox؟</h2>
+      <p class="section-desc">كل شيء مصمم عشان يكون ممتع، سريع، وسهل الاستخدام</p>
+
+      <div class="features">
+        <div class="feature-card">
+          <div class="feature-icon">⚡</div>
+          <h3>تحميل فوري</h3>
+          <p>بعد إتمام الشراء، يوصلك المنتج الرقمي مباشرة بدون انتظار.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🎮</div>
+          <h3>ألعاب ممتعة</h3>
+          <p>أفكار متنوعة بين الأسئلة، التحديات، والألعاب الجماعية المناسبة للجلسات.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">📱</div>
+          <h3>سهولة الاستخدام</h3>
+          <p>الملفات جاهزة للتحميل واللعب مباشرة من الجوال أو اللابتوب.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">✨</div>
+          <h3>تصميم مرتب</h3>
+          <p>منتجات منظمة بشكل جميل وواضح يسهّل اختيار اللعبة المناسبة لك.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="categories">
+    <div class="container">
+      <h2 class="section-title">التصنيفات</h2>
+      <p class="section-desc">اختر التصنيف اللي يناسب جلستك</p>
+
+      <div class="categories">
+        <div class="category-card">
+          <div class="category-icon">🎉</div>
+          <h3>ألعاب الأصدقاء</h3>
+        </div>
+
+        <div class="category-card">
+          <div class="category-icon">👨‍👩‍👧</div>
+          <h3>ألعاب عائلية</h3>
+        </div>
+
+        <div class="category-card">
+          <div class="category-icon">😂</div>
+          <h3>تحديات مضحكة</h3>
+        </div>
+
+        <div class="category-card">
+          <div class="category-icon">⚡</div>
+          <h3>ألعاب سريعة</h3>
+        </div>
+
+        <div class="category-card">
+          <div class="category-icon">🎒</div>
+          <h3>جلسات وسفر</h3>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="products">
+    <div class="container">
+      <h2 class="section-title">المنتجات المميزة</h2>
+      <p class="section-desc">اضغط على التفاصيل أو أضف المنتج مباشرة إلى السلة</p>
+
+      <div class="products">
+        <div class="card">
+          <div class="card-icon">🎯</div>
+          <h3>تعرفني ولا لا؟</h3>
+          <p>لعبة أسئلة ممتعة تختبر مدى معرفتك بأصدقائك بطريقة خفيفة ومسلية.</p>
+          <div class="product-tags">
+            <span class="tag">أصدقاء</span>
+            <span class="tag">جلسات</span>
+            <span class="tag">PDF</span>
+          </div>
+          <div class="price-row">
+            <span class="price">10 ريال</span>
+            <div class="card-actions">
+              <button class="details-btn" onclick="openProductModal('تعرفني ولا لا؟', '🎯', 'لعبة أسئلة ممتعة تختبر مدى معرفتك بأصدقائك بطريقة خفيفة ومسلية.', 10, ['30 سؤال متنوع', 'مناسب للجلسات', 'سهل اللعب', 'ملف PDF جاهز'])">التفاصيل</button>
+              <button class="buy-btn" onclick="addToCart('تعرفني ولا لا؟', 10)">أضف للسلة</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🔥</div>
+          <h3>اختار أو نفذ</h3>
+          <p>أسئلة وتحديات ممتعة تضيف جو حماسي وضحك في أي جلسة.</p>
+          <div class="product-tags">
+            <span class="tag">تحديات</span>
+            <span class="tag">حماس</span>
+            <span class="tag">PDF</span>
+          </div>
+          <div class="price-row">
+            <span class="price">12 ريال</span>
+            <div class="card-actions">
+              <button class="details-btn" onclick="openProductModal('اختار أو نفذ', '🔥', 'أسئلة وتحديات ممتعة تضيف جو حماسي وضحك في أي جلسة.', 12, ['20 سؤال اختيار', '20 تحدي ممتع', 'مناسب للأصدقاء', 'ملف PDF جاهز'])">التفاصيل</button>
+              <button class="buy-btn" onclick="addToCart('اختار أو نفذ', 12)">أضف للسلة</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">😂</div>
+          <h3>مين فينا؟</h3>
+          <p>لعبة جماعية ممتعة تكشف أكثر شخص ممكن يسوي أشياء غريبة أو مضحكة.</p>
+          <div class="product-tags">
+            <span class="tag">جماعي</span>
+            <span class="tag">ضحك</span>
+            <span class="tag">PDF</span>
+          </div>
+          <div class="price-row">
+            <span class="price">10 ريال</span>
+            <div class="card-actions">
+              <button class="details-btn" onclick="openProductModal('مين فينا؟', '😂', 'لعبة جماعية ممتعة تكشف أكثر شخص ممكن يسوي أشياء غريبة أو مضحكة.', 10, ['أسئلة تصويت', 'جو جماعي ممتع', 'يناسب الجلسات', 'ملف PDF مرتب'])">التفاصيل</button>
+              <button class="buy-btn" onclick="addToCart('مين فينا؟', 10)">أضف للسلة</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">⚡</div>
+          <h3>لو خيروك</h3>
+          <p>أسئلة سريعة واختيارات صعبة وممتعة تناسب كل الأعمار.</p>
+          <div class="product-tags">
+            <span class="tag">سريع</span>
+            <span class="tag">منوع</span>
+            <span class="tag">PDF</span>
+          </div>
+          <div class="price-row">
+            <span class="price">8 ريال</span>
+            <div class="card-actions">
+              <button class="details-btn" onclick="openProductModal('لو خيروك', '⚡', 'أسئلة سريعة واختيارات صعبة وممتعة تناسب كل الأعمار.', 8, ['أسئلة جاهزة', 'اختيارات ممتعة', 'مناسب للجميع', 'تنسيق PDF جميل'])">التفاصيل</button>
+              <button class="buy-btn" onclick="addToCart('لو خيروك', 8)">أضف للسلة</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="container">
+      <h2 class="section-title">من نحن</h2>
+      <div class="about-box">
+        متجر <strong>Zyrox</strong> هو متجر متخصص في بيع ألعاب PDF الرقمية بشكل عصري ومرتب.
+        هدفنا نقدم منتجات ممتعة تضيف جو حلو للجلسات، سواء كانت مع الأصدقاء أو العائلة.
+        نهتم إن تكون الألعاب سهلة، واضحة، وسريعة الاستخدام، مع تجربة شراء بسيطة ومريحة.
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <div class="container">
+      <h2 class="section-title">تواصل معنا</h2>
+      <div class="contact-box">
+        تقدر تضيف هنا وسائل التواصل الخاصة فيك لاحقًا، مثل إنستقرام، واتساب، والبريد الإلكتروني.
+        هذا القسم يخلي المتجر يطلع احترافي أكثر ويعطي العميل ثقة أكبر.
+        <div class="contact-grid">
+          <div class="contact-item">
+            <strong>إنستقرام</strong>
+            <span>@zyrox.store</span>
+          </div>
+
+          <div class="contact-item">
+            <strong>واتساب</strong>
+            <span>05XXXXXXXX</span>
+          </div>
+
+          <div class="contact-item">
+            <strong>البريد الإلكتروني</strong>
+            <span>support@zyroxstore.com</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2026 Zyrox Store - جميع الحقوق محفوظة</div>
+      <div class="footer-links">
+        <a href="#home">الرئيسية</a>
+        <a href="#products">المنتجات</a>
+        <a href="#about">من نحن</a>
+        <a href="#contact">تواصل معنا</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="cart-box" id="cartBox">
+    <div class="cart-header">
+      <h2>السلة 🛒</h2>
+      <button class="close-btn" onclick="toggleCart()">✕</button>
+    </div>
+
+    <div class="cart-items" id="cartItems"></div>
+
+    <div class="cart-footer">
+      <button class="clear-btn" onclick="clearCart()">تفريغ السلة</button>
+      <div class="total" id="total">المجموع: 0 ريال</div>
+      <button class="checkout-btn">إتمام الشراء</button>
+    </div>
+  </div>
+
+  <div class="product-modal" id="productModal">
+    <div class="modal-content">
+      <div class="modal-top">
+        <div>
+          <div class="modal-product-icon" id="modalIcon">🎮</div>
+          <h3 id="modalTitle">اسم المنتج</h3>
+        </div>
+        <button class="close-btn" onclick="closeProductModal()">✕</button>
+      </div>
+
+      <p id="modalDescription">وصف المنتج</p>
+
+      <ul class="modal-list" id="modalFeatures"></ul>
+
+      <div class="modal-price-row">
+        <div class="modal-price" id="modalPrice">0 ريال</div>
+        <button class="buy-btn" id="modalAddBtn">أضف للسلة</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let cart = JSON.parse(localStorage.getItem("zyroxCart")) || [];
+
+    function saveCart() {
+      localStorage.setItem("zyroxCart", JSON.stringify(cart));
+    }
+
+    function addToCart(name, price) {
+      cart.push({ name, price });
+      saveCart();
+      updateCart();
+    }
+
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      saveCart();
+      updateCart();
+    }
+
+    function clearCart() {
+      cart = [];
+      saveCart();
+      updateCart();
+    }
+
+    function updateCart() {
+      const cartItems = document.getElementById("cartItems");
+      const total = document.getElementById("total");
+      const cartCount = document.getElementById("cartCount");
+
+      cartItems.innerHTML = "";
+
+      if (cart.length === 0) {
+        cartItems.innerHTML = `
+          <div class="cart-empty">
+            السلة فارغة الآن<br>
+            أضف بعض المنتجات الممتعة 🎮
+          </div>
+        `;
+      }
+
+      let totalPrice = 0;
+
+      cart.forEach((item, index) => {
+        totalPrice += item.price;
+
+        cartItems.innerHTML += `
+          <div class="cart-item">
+            <div class="cart-item-top">
+              <div>
+                <div class="cart-item-name">${item.name}</div>
+                <div class="cart-item-price">${item.price} ريال</div>
+              </div>
+              <button class="remove-btn" onclick="removeFromCart(${index})">حذف</button>
+            </div>
+          </div>
+        `;
+      });
+
+      total.innerText = "المجموع: " + totalPrice + " ريال";
+      cartCount.innerText = cart.length;
+    }
+
+    function toggleCart() {
+      document.getElementById("cartBox").classList.toggle("open");
+      document.getElementById("overlay").classList.toggle("show");
+    }
+
+    function openProductModal(title, icon, description, price, features) {
+      document.getElementById("modalTitle").innerText = title;
+      document.getElementById("modalIcon").innerText = icon;
+      document.getElementById("modalDescription").innerText = description;
+      document.getElementById("modalPrice").innerText = price + " ريال";
+
+      const featuresList = document.getElementById("modalFeatures");
+      featuresList.innerHTML = "";
+
+      features.forEach(feature => {
+        featuresList.innerHTML += `<li>${feature}</li>`;
+      });
+
+      document.getElementById("modalAddBtn").onclick = function () {
+        addToCart(title, price);
+        closeProductModal();
+      };
+
+      document.getElementById("productModal").classList.add("show");
+      document.getElementById("modalOverlay").classList.add("show");
+    }
+
+    function closeProductModal() {
+      document.getElementById("productModal").classList.remove("show");
+      document.getElementById("modalOverlay").classList.remove("show");
+    }
+
+    updateCart();
+  </script>
+
+</body>
+</html>
